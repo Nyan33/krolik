@@ -1,0 +1,4 @@
+fastapi==0.119.1
+pydantic==2.12.5
+pyodbc>=5,<6
+uvicorn>=0.30,<1

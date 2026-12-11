@@ -1,0 +1,78 @@
+﻿<Window x:Class="krolik.ClientsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Страховая компания - Клиенты" Width="1020" Height="760" Style="{StaticResource {x:Type Window}}"
+        MinWidth="720" MinHeight="560" WindowStartupLocation="CenterScreen" Language="ru-RU">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,16" LastChildFill="False">
+            <TextBlock x:Name="AccountText" VerticalAlignment="Center" Margin="0,0,20,0"
+                       FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource ThemeMuted}" DockPanel.Dock="Left" />
+            <Button x:Name="LogoutButton" Content="Выйти" Click="Logout_Click" DockPanel.Dock="Right" />
+        </DockPanel>
+        <TextBlock x:Name="TitleText" Grid.Row="1" Text="Клиенты" Style="{StaticResource PageTitle}" Margin="0,0,0,14" />
+        <WrapPanel x:Name="SectionsPanel" Grid.Row="2" Margin="0,0,0,10">
+            <Button x:Name="ContractsSectionButton" Content="Договоры" Tag="contracts" Click="Section_Click" Margin="0,0,8,8" />
+            <Button x:Name="CasesSectionButton" Content="Страховые случаи" Tag="insurance-cases" Click="Section_Click" Margin="0,0,8,8" />
+            <Button x:Name="AgentsSectionButton" Content="Агенты" Tag="agents" Click="Section_Click" Margin="0,0,8,8" />
+            <Button x:Name="TypesSectionButton" Content="Виды страхования" Tag="insurance-types" Click="Section_Click" Margin="0,0,8,8" />
+            <Button x:Name="ReportSectionButton" Content="Отчёт о выплатах" Tag="reports/payouts" Click="Section_Click" Margin="0,0,8,8" />
+            <Button x:Name="UsersSectionButton" Content="Пользователи" Tag="users" Click="Section_Click" Margin="0,0,8,8" />
+        </WrapPanel>
+        <StackPanel x:Name="SearchPanel" Grid.Row="3" Margin="0,0,0,12">
+            <WrapPanel Margin="0,0,0,8">
+                <TextBlock Text="Искать клиента" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <ComboBox x:Name="SearchMode" Width="230" SelectedIndex="0" AutomationProperties.Name="Способ поиска клиента">
+                    <ComboBoxItem Content="По ФИО" />
+                    <ComboBoxItem Content="По номеру договора" />
+                </ComboBox>
+            </WrapPanel>
+            <TextBlock x:Name="SearchLabel" Text="Часть фамилии, имени или отчества" Style="{StaticResource FieldLabel}" />
+            <WrapPanel>
+                <TextBox x:Name="SearchBox" Width="300" MaxLength="150" Margin="0,0,8,6"
+                         AutomationProperties.LabeledBy="{Binding ElementName=SearchLabel}"
+                         ToolTip="Введите часть фамилии, имени или отчества" KeyDown="Search_KeyDown" />
+                <Button Content="Найти" Click="Search_Click" Margin="0,0,8,6" />
+                <Button Content="Сбросить" Click="Reset_Click" Margin="0,0,8,6" />
+            </WrapPanel>
+        </StackPanel>
+        <WrapPanel x:Name="ActionsPanel" Grid.Row="4" Margin="0,0,0,6">
+            <Button x:Name="ClientCardButton" Content="Открыть карточку" Click="ClientCard_Click" IsEnabled="False" Margin="0,0,8,8" />
+            <Button x:Name="AddButton" Content="Добавить" Click="Add_Click" Margin="0,0,8,8" Style="{StaticResource PrimaryButton}" />
+            <Button x:Name="EditButton" Content="Изменить" Click="Edit_Click" IsEnabled="False" Margin="0,0,8,8" />
+            <Button x:Name="DeleteButton" Content="Удалить" Click="Delete_Click" IsEnabled="False" Margin="0,0,8,8" Style="{StaticResource DangerButton}" />
+        </WrapPanel>
+        <TextBlock x:Name="StatusText" Grid.Row="5" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <ListBox x:Name="ClientsList" Grid.Row="6" SelectionMode="Single" MouseDoubleClick="ClientsList_DoubleClick" KeyDown="ClientsList_KeyDown"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource RecordListItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="14" />
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding FullName}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" />
+                        <WrapPanel Margin="0,6,0,0" TextBlock.Foreground="{StaticResource ThemeMuted}">
+                            <TextBlock Text="Дата рождения: " />
+                            <TextBlock Text="{Binding DisplayBirthDate}" Margin="0,0,20,0" />
+                            <TextBlock Text="Телефон: " />
+                            <TextBlock Text="{Binding Phone}" TextWrapping="Wrap" />
+                        </WrapPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>

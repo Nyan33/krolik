@@ -1,0 +1,27 @@
+# Local configuration and credentials
+.env
+.env.*
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# Build output and Python environments
+**/bin/
+**/obj/
+**/.venv/
+**/__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pdb
+*.log
+.coverage
+htmlcov/
+TestResults/
+
+# Database files and local exports
+*.mdf
+*.ldf
+*.bak
+*.csv
