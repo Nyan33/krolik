@@ -371,11 +371,11 @@ namespace krolik
             DateTime paidDate;
             string paidOn = DateTime.TryParse(WorkspaceWindow.V(row, "PaidOn"), CultureInfo.InvariantCulture, DateTimeStyles.None, out paidDate)
                 ? paidDate.ToString("dd.MM.yyyy")
-                : "—";
+                : "-";
             DateTime eventDate;
             string occurredOn = DateTime.TryParse(WorkspaceWindow.V(row, "OccurredOn"), CultureInfo.InvariantCulture, DateTimeStyles.None, out eventDate)
                 ? eventDate.ToString("dd.MM.yyyy")
-                : "—";
+                : "-";
             return "Выплата: " + money + " руб. · Дата выплаты: " + paidOn
                 + "\nДоговор " + WorkspaceWindow.V(row, "ContractNumber") + " · Событие: " + occurredOn + ". " + WorkspaceWindow.V(row, "Description");
         }

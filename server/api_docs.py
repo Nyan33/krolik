@@ -80,7 +80,7 @@ def configure_api_docs(app):
                 if resource == "users" and method == "PUT":
                     request.pop("Password")
             if resource == "users":
-                description = "Доступно только Admin. Для Client обязательна ссылка ClientId; для сотрудников она равна null. Один клиент может иметь одну учётную запись. При создании пароль обязателен (8–1024 символа), при изменении его можно опустить для сохранения прежнего. Хеш пароля не возвращается."
+                description = "Доступно только Admin. Для Client обязательна ссылка ClientId; для сотрудников она равна null. Один клиент может иметь одну учётную запись. При создании пароль обязателен (от 8 до 1024 символов), при изменении его можно опустить для сохранения прежнего. Хеш пароля не возвращается."
             elif method != "GET" and resource in ("insurance-types", "agents"):
                 description = "Доступно только Admin."
             elif method == "DELETE" and resource in ("clients", "contracts"):

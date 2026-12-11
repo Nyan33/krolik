@@ -442,7 +442,7 @@ namespace krolik
             DateTime value;
             return DateTime.TryParse(V(row, key), CultureInfo.InvariantCulture, DateTimeStyles.None, out value)
                 ? value.ToString("dd.MM.yyyy")
-                : "—";
+                : "-";
         }
 
         public static string Describe(string mode, Dictionary<string, object> row, DateTime? stateOnDate = null)
@@ -877,7 +877,7 @@ namespace krolik
                         usedClients.Add(cid);
                 }
                 window.Text("Login", "Логин", 64);
-                window.Add("Password", value == null ? "Пароль (от 8 символов)" : "Новый пароль (пусто — сохранить прежний)", new PasswordBox { MaxLength = 1024 });
+                window.Add("Password", value == null ? "Пароль (от 8 символов)" : "Новый пароль (пусто - сохранить прежний)", new PasswordBox { MaxLength = 1024 });
                 var roleCombo = new ComboBox
                 {
                     ItemsSource = new[] {
